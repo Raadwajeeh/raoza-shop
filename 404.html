@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title inertia>RAOZA</title>
+<script>
+// The site may be in a folder, as in example.com/raoza-shop/, or at the root of its own domain.
+var own = ['shop', 'products', 'categories', 'collections', 'pages', 'cart', 'checkout', 'withdraw', 'order-access', 'order-confirmation', 'account'];
+function start(folder) {
+  function add(name, values) { var element = document.createElement(name); for (var key in values) element[key] = values[key]; document.head.appendChild(element); }
+  add('link', { rel: 'icon', href: folder + 'brand/raoza-monogram-gold.png' });
+  add('link', { rel: 'stylesheet', href: folder + 'assets/css/shop.css' });
+  add('script', { type: 'module', src: folder + 'assets/js/shop.js', onerror: folder === '/' ? null : function () { start('/'); } });
+}
+var first = location.pathname.split('/')[1];
+start(!first || own.indexOf(first) >= 0 ? '/' : '/' + first + '/');
+</script>
+</head>
+<body>
+<div id="app"></div>
+</body>
+</html>
